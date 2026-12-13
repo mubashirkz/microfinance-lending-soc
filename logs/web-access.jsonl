@@ -1,0 +1,23 @@
+{"timestamp": "2026-12-13T09:00:00+00:00", "source_ip": "192.0.2.11", "method": "GET", "path": "/login", "status_code": 302, "source": "web_access"}
+{"timestamp": "2026-12-13T09:04:00+00:00", "source_ip": "203.0.113.15", "method": "POST", "path": "/profile", "status_code": 200, "source": "web_access"}
+{"timestamp": "2026-12-13T09:08:00+00:00", "source_ip": "198.51.100.20", "method": "GET", "path": "/login", "status_code": 200, "source": "web_access"}
+{"timestamp": "2026-12-13T09:12:00+00:00", "source_ip": "198.51.100.20", "method": "POST", "path": "/dashboard", "status_code": 200, "source": "web_access"}
+{"timestamp": "2026-12-13T09:16:00+00:00", "source_ip": "192.0.2.11", "method": "POST", "path": "/login", "status_code": 302, "source": "web_access"}
+{"timestamp": "2026-12-13T09:20:00+00:00", "source_ip": "203.0.113.15", "method": "POST", "path": "/login", "status_code": 200, "source": "web_access"}
+{"timestamp": "2026-12-13T09:24:00+00:00", "source_ip": "192.0.2.11", "method": "GET", "path": "/profile", "status_code": 200, "source": "web_access"}
+{"timestamp": "2026-12-13T09:28:00+00:00", "source_ip": "203.0.113.15", "method": "POST", "path": "/dashboard", "status_code": 200, "source": "web_access"}
+{"timestamp": "2026-12-13T09:32:00+00:00", "source_ip": "192.0.2.11", "method": "POST", "path": "/", "status_code": 200, "source": "web_access"}
+{"timestamp": "2026-12-13T09:36:00+00:00", "source_ip": "192.0.2.10", "method": "GET", "path": "/profile", "status_code": 200, "source": "web_access"}
+{"timestamp": "2026-12-13T09:40:00+00:00", "source_ip": "203.0.113.15", "method": "GET", "path": "/loans", "status_code": 302, "source": "web_access"}
+{"timestamp": "2026-12-13T09:44:00+00:00", "source_ip": "203.0.113.15", "method": "POST", "path": "/repayment-history", "status_code": 200, "source": "web_access"}
+{"timestamp": "2026-12-13T09:48:00+00:00", "source_ip": "192.0.2.10", "method": "POST", "path": "/profile", "status_code": 200, "source": "web_access"}
+{"timestamp": "2026-12-13T09:52:00+00:00", "source_ip": "192.0.2.10", "method": "POST", "path": "/loans", "status_code": 200, "source": "web_access"}
+{"timestamp": "2026-12-13T09:56:00+00:00", "source_ip": "203.0.113.15", "method": "GET", "path": "/profile", "status_code": 200, "source": "web_access"}
+{"timestamp": "2026-12-13T10:00:00+00:00", "source_ip": "192.0.2.11", "method": "GET", "path": "/profile", "status_code": 200, "source": "web_access"}
+{"timestamp": "2026-12-13T10:04:00+00:00", "source_ip": "192.0.2.11", "method": "GET", "path": "/dashboard", "status_code": 200, "source": "web_access"}
+{"timestamp": "2026-12-13T10:08:00+00:00", "source_ip": "192.0.2.10", "method": "POST", "path": "/loans", "status_code": 200, "source": "web_access"}
+{"timestamp": "2026-12-13T10:12:00+00:00", "source_ip": "192.0.2.10", "method": "POST", "path": "/dashboard", "status_code": 200, "source": "web_access"}
+{"timestamp": "2026-12-13T10:16:00+00:00", "source_ip": "192.0.2.10", "method": "GET", "path": "/repayment-history", "status_code": 200, "source": "web_access"}
+{"timestamp": "2026-12-13T10:40:00+00:00", "source_ip": "198.51.100.99", "method": "GET", "path": "/login?username=admin%27--", "status_code": 403, "source": "web_access", "scenario": "injection_attempt"}
+{"timestamp": "2026-12-13T10:41:00+00:00", "source_ip": "198.51.100.99", "method": "GET", "path": "/search?q=%3Cscript%3Ealert(1)%3C/script%3E", "status_code": 403, "source": "web_access", "scenario": "injection_attempt"}
+{"timestamp": "2026-12-13T10:42:00+00:00", "source_ip": "198.51.100.99", "method": "GET", "path": "/products?id=1%20OR%201=1", "status_code": 403, "source": "web_access", "scenario": "injection_attempt"}
