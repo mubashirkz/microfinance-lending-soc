@@ -1,0 +1,21 @@
+title: Repeated Failed Login Attempts
+id: 7f8b3d21-6c4a-4f91-9e52-1a8b7c3d5e10
+status: experimental
+description: Detects repeated failed login attempts against the same borrower account from the same source IP.
+references:
+  - https://attack.mitre.org/techniques/T1110/001/
+author: Mubashir Ahmad
+date: 2026-12-14
+tags:
+  - attack.credential_access
+  - attack.t1110.001
+logsource:
+  category: authentication
+detection:
+  selection:
+    event_type: login
+    status: failure
+  condition: selection
+falsepositives:
+  - A legitimate user may repeatedly enter an incorrect password.
+level: medium

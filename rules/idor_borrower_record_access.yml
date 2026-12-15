@@ -1,0 +1,21 @@
+title: Unexpected Borrower Record Access
+id: 8a9c4e32-7d5b-4a02-8f63-2b9c6d4e1f20
+status: experimental
+description: Detects API requests that result in unexpected access to a borrower record.
+references:
+  - https://attack.mitre.org/techniques/T1190/
+author: Mubashir Ahmad
+date: 2026-12-14
+tags:
+  - attack.initial_access
+  - attack.t1190
+logsource:
+  category: application
+detection:
+  selection:
+    source: mobile_api
+    result: unexpected_access
+  condition: selection
+falsepositives:
+  - Incorrect application logging or an authorized access event incorrectly marked as unexpected.
+level: high

@@ -1,0 +1,21 @@
+title: SQL Injection Attempt Against Lending API
+id: 9b0d5f43-8e6c-4b13-9a74-3c0d7e5f2a31
+status: experimental
+description: Detects API requests containing common SQL injection patterns.
+references:
+  - https://attack.mitre.org/techniques/T1190/
+author: Mubashir Ahmad
+date: 2026-12-14
+tags:
+  - attack.initial_access
+  - attack.t1190
+logsource:
+  category: application
+detection:
+  selection:
+    source: mobile_api
+    endpoint|contains: '%20OR%20'
+  condition: selection
+falsepositives:
+  - Legitimate API search queries containing SQL-related text may trigger this rule.
+level: high

@@ -1,0 +1,21 @@
+title: Unusual External Access to Admin Panel
+id: bd2f7153-0a8e-4d36-9c27-6e3f9a7b4c51
+status: experimental
+description: Detects access to the lending platform admin panel from a source IP.
+references:
+  - https://attack.mitre.org/techniques/T1078/
+author: Mubashir Ahmad
+date: 2026-12-14
+tags:
+  - attack.defense_evasion
+  - attack.t1078
+logsource:
+  category: webserver
+detection:
+  selection:
+    path: /admin
+    source: web_access
+  condition: selection
+falsepositives:
+  - Authorized administrators accessing the panel from a new or unrecognized network.
+level: high
