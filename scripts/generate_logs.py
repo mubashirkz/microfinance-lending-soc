@@ -53,6 +53,25 @@ def generate_auth_logs():
             "source": "authentication",
             "scenario": "failed_login_burst"
         })
+    # Planted pattern: credential stuffing across multiple accounts
+    for i, username in enumerate([
+        "BRW-1001",
+        "BRW-1002",
+        "BRW-1003",
+        "BRW-1004",
+        "BRW-1001",
+        "BRW-1002"
+    ]):
+        timestamp = BASE_TIME + timedelta(minutes=110 + i)
+        events.append({
+            "timestamp": timestamp.isoformat(),
+            "event_type": "login",
+            "username": username,
+            "source_ip": "203.0.113.88",
+            "status": "failure",
+            "source": "authentication",
+            "scenario": "credential_stuffing"
+        })
 
     events.sort(key=lambda event: event["timestamp"])
     return events
@@ -101,6 +120,17 @@ def generate_web_logs():
             "scenario": "injection_attempt"
         })
 
+    # Planted pattern: unusual external access to admin panel
+    events.append({
+        "timestamp": (BASE_TIME + timedelta(minutes=115)).isoformat(),
+        "source_ip": "203.0.113.66",
+        "method": "GET",
+        "path": "/admin",
+        "status_code": 200,
+        "source": "web_access",
+        "scenario": "unusual_admin_access"
+    })
+
     events.sort(key=lambda event: event["timestamp"])
     return events
 
@@ -143,6 +173,18 @@ def generate_api_logs():
             "source": "mobile_api",
             "scenario": "idor_style_access_sequence"
         })
+        
+    # Planted pattern: SQL injection attempt against the API
+    events.append({
+        "timestamp": (BASE_TIME + timedelta(minutes=125)).isoformat(),
+        "source_ip": "198.51.100.88",
+        "method": "GET",
+        "endpoint": "/api/v1/borrowers/search?id=1%20OR%201=1",
+        "borrower_id": None,
+        "status_code": 400,
+        "source": "mobile_api",
+        "scenario": "sql_injection_attempt"
+    })
 
     events.sort(key=lambda event: event["timestamp"])
     return events

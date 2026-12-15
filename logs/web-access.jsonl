@@ -21,3 +21,4 @@
 {"timestamp": "2026-12-13T10:40:00+00:00", "source_ip": "198.51.100.99", "method": "GET", "path": "/login?username=admin%27--", "status_code": 403, "source": "web_access", "scenario": "injection_attempt"}
 {"timestamp": "2026-12-13T10:41:00+00:00", "source_ip": "198.51.100.99", "method": "GET", "path": "/search?q=%3Cscript%3Ealert(1)%3C/script%3E", "status_code": 403, "source": "web_access", "scenario": "injection_attempt"}
 {"timestamp": "2026-12-13T10:42:00+00:00", "source_ip": "198.51.100.99", "method": "GET", "path": "/products?id=1%20OR%201=1", "status_code": 403, "source": "web_access", "scenario": "injection_attempt"}
+{"timestamp": "2026-12-13T10:55:00+00:00", "source_ip": "203.0.113.66", "method": "GET", "path": "/admin", "status_code": 200, "source": "web_access", "scenario": "unusual_admin_access"}
