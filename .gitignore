@@ -11,3 +11,9 @@ venv/
 
 # Environment variables and secrets
 .env
+
+# Generated SQLite database
+alerts.db
+
+# Runtime pipeline error log
+logs/pipeline_errors.log
