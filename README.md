@@ -3,8 +3,7 @@
 **Client:** Ezitech  
 **Prepared by:** Mubashir Ahmad  
 **Project Type:** Blue Team / Security Operations Center (SOC)  
-**Status:** Task 2 – Detection Engineering and Testing Completed
-
+**Status:** Task 1 and Task 2 Completed; Task 3 – Alert Triage Pipeline In Progress
 ## 1. Project Overview
 
 This project focuses on designing and demonstrating a small Security Operations Center (SOC) capability for a fictional microfinance lending platform.
@@ -90,7 +89,7 @@ A Python testing harness was created to evaluate the detection logic against the
 Install the required Python packages:
 
 ```bash
-python -m pip install pyyaml pytest
+python -m pip install -r requirements.txt
 ```
 
 ### Run the Tests
@@ -115,12 +114,93 @@ The initial validation completed successfully:
 
 The Python harness evaluates the selection logic in the Sigma rules and performs additional event-correlation checks for brute force and credential stuffing. It is a lightweight demonstration harness, not a full Sigma backend or production SIEM engine.
 
-## 7. Project Structure
+## 7. Task 3 – Alert Triage Pipeline and Dashboard
+
+A Python-based alert triage pipeline was developed to process synthetic security logs, evaluate detection rules, enrich matching events, and store alerts in a local SQLite database.
+
+### Alert Processing
+
+The pipeline:
+- Reads authentication, web access, and mobile API logs.
+- Validates log entries before processing.
+- Skips malformed entries and records warnings in a pipeline error log.
+- Evaluates five detection rules.
+- Enriches alerts with asset names, illustrative asset owners, MITRE ATT&CK techniques, and severity levels.
+- Stores alerts in SQLite.
+- Prevents duplicate alerts when the pipeline is run again.
+
+### Run the Pipeline
+
+From the project root:
+
+```bash
+python app/pipeline.py
+```
+
+### Alert Database
+
+Alerts are stored in `alerts.db`, which is generated locally and excluded from Git.
+
+Each alert includes an ID, rule, asset, owner, MITRE technique, severity, status, analyst decision, timestamps, and event details.
+
+### Input Validation
+
+The pipeline validates JSON log entries and required fields. Invalid entries are skipped and recorded in `logs/pipeline_errors.log` without stopping the pipeline.
+
+### Streamlit Dashboard
+
+The dashboard displays alert information, severity, status, and analyst triage controls.
+
+Run it with:
+
+```bash
+python -m streamlit run app/dashboard.py
+```
+
+Analysts can classify open alerts as:
+- True Positive
+- False Positive
+
+The dashboard records the decision, closes the alert, and stores the decision timestamp in UTC.
+
+### Dashboard Evidence
+
+**Alert Overview**
+
+![SOC Dashboard Overview](docs/dashboard-screenshot.PNG)
+
+**Analyst Triage Controls**
+
+![SOC Analyst Triage](docs/dashboard-triage-screenshot.PNG)
+
+### Testing Evidence
+
+Both analyst decision types were tested and verified in SQLite. Invalid JSON input was also tested: the pipeline continued running and recorded the validation warning.
+
+The pipeline uses a lightweight Python evaluator for the supported Sigma rule logic and correlation checks. It is a demonstration implementation, not a full Sigma backend or production SIEM.
+
+## 8. Project Structure
 
 ```text
 microfinance-lending-soc/
+├── app/
+│   ├── dashboard.py
+│   ├── database.py
+│   ├── enrichment.py
+│   ├── pipeline.py
+│   └── validation.py
 ├── docs/
+│   ├── dashboard-screenshot.PNG
+│   ├── dashboard-triage-screenshot.PNG
+│   ├── microfinance-threat-model.drawio
+│   ├── microfinance-threat-model.png
+│   ├── scope-and-authorisation.md
+│   └── threat-model.md
 ├── logs/
+│   ├── api.jsonl
+│   ├── authentication.jsonl
+│   ├── web-access.jsonl
+│   └── README.md
 ├── rules/
 │   ├── api_sql_injection.yml
 │   ├── credential_stuffing.yml
@@ -130,12 +210,16 @@ microfinance-lending-soc/
 ├── scripts/
 │   └── generate_logs.py
 ├── tests/
-│   └── test_detection_rules.py
+│   ├── test_detection_rules.py
+│   └── test_validation.py
 ├── .gitignore
+├── requirements.txt
 └── README.md
 ```
 
-## 8. Safety and Limitations
+Generated files such as `alerts.db`, `pipeline_errors.log`, Python cache folders, and temporary testing helpers are excluded from the documented project structure.
+
+## 9. Safety and Limitations
 
 All security events and borrower records used in this project are fictional and synthetically generated.
 
