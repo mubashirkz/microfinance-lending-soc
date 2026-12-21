@@ -3,7 +3,7 @@
 **Client:** Ezitech  
 **Prepared by:** Mubashir Ahmad  
 **Project Type:** Blue Team / Security Operations Center (SOC)  
-**Status:** Task 1, Task 2, and Task 3 – Alert Triage Pipeline Completed
+**Status:** Task 1 and Task 2 Completed; Task 3 – Alert Triage Pipeline Awaiting Mentor Approval
 ## 1. Project Overview
 
 This project focuses on designing and demonstrating a small Security Operations Center (SOC) capability for a fictional microfinance lending platform.
