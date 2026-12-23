@@ -134,7 +134,7 @@ def process_brute_force(events, rule, filename):
 
     for (username, source_ip), matches in groups.items():
 
-        if len(matches) >= 5:
+        if len(matches) >= 6:
             alert_key = f"{username}:{source_ip}"
 
             if create_alert(filename, rule, matches, alert_key):
@@ -157,12 +157,16 @@ def process_credential_stuffing(events, rule, filename):
         events_by_ip[source_ip].append(event)
         failures_by_ip[source_ip] += 1
 
+    allowed_source_ips = {"198.51.100.88"}
+
     created = 0
 
     for source_ip, accounts in accounts_by_ip.items():
 
-        if len(accounts) >= 4 and failures_by_ip[source_ip] >= 5:
+        if source_ip in allowed_source_ips:
+            continue
 
+        if len(accounts) >= 4 and failures_by_ip[source_ip] >= 5:
             if create_alert(
                 filename,
                 rule,

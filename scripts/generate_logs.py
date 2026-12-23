@@ -38,7 +38,8 @@ def generate_auth_logs():
             "username": random.choice(BORROWER_IDS),
             "source_ip": random.choice(SOURCE_IPS),
             "status": random.choice(["success", "success", "success", "failure"]),
-            "source": "authentication"
+            "source": "authentication",
+            "scenario": "benign",
         })
 
     # Planted pattern: repeated failed login attempts
@@ -73,6 +74,38 @@ def generate_auth_logs():
             "scenario": "credential_stuffing"
         })
 
+    # Benign noise: legitimate borrower repeatedly entering a wrong password
+    for i in range(5):
+        timestamp = BASE_TIME + timedelta(minutes=200 + i)
+        events.append({
+            "timestamp": timestamp.isoformat(),
+            "event_type": "login",
+            "username": "BRW-1003",
+            "source_ip": "198.51.100.77",
+            "status": "failure",
+            "source": "authentication",
+            "scenario": "benign_noise_brute_force"
+        })
+    # Benign noise: several borrowers sharing one public IP
+    for i, username in enumerate([
+        "BRW-1001",
+        "BRW-1002",
+        "BRW-1003",
+        "BRW-1004",
+        "BRW-1001",
+        "BRW-1002"
+    ]):
+        timestamp = BASE_TIME + timedelta(minutes=220 + i)
+        events.append({
+            "timestamp": timestamp.isoformat(),
+            "event_type": "login",
+            "username": username,
+            "source_ip": "198.51.100.88",
+            "status": "failure",
+            "source": "authentication",
+            "scenario": "benign_noise_credential_stuffing"
+        })
+
     events.sort(key=lambda event: event["timestamp"])
     return events
 
@@ -90,7 +123,7 @@ def generate_web_logs():
         "/profile"
     ]
 
-    for i in range(20):
+    for i in range(100):
         timestamp = BASE_TIME + timedelta(minutes=i * 4)
         events.append({
             "timestamp": timestamp.isoformat(),
@@ -98,7 +131,8 @@ def generate_web_logs():
             "method": random.choice(["GET", "POST"]),
             "path": random.choice(normal_paths),
             "status_code": random.choice([200, 200, 200, 302]),
-            "source": "web_access"
+            "source": "web_access",
+            "scenario": "benign",
         })
 
     # Planted pattern: simulated injection attempts
@@ -139,7 +173,7 @@ def generate_api_logs():
     events = []
 
     # Normal API activity
-    for i in range(20):
+    for i in range(100):
         timestamp = BASE_TIME + timedelta(minutes=i * 5)
         borrower_id = random.choice(BORROWER_IDS)
 
@@ -150,7 +184,8 @@ def generate_api_logs():
             "endpoint": f"/api/v1/borrowers/{borrower_id}/profile",
             "borrower_id": borrower_id,
             "status_code": 200,
-            "source": "mobile_api"
+            "source": "mobile_api",
+            "scenario": "benign",
         })
 
     # Planted pattern: IDOR-style access attempts

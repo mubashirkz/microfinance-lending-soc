@@ -92,11 +92,7 @@ def credential_stuffing_alerts(events, min_accounts=4, min_failures=5):
 
 
 def normal_events(events):
-    """Return ordinary events without planted scenario markers."""
-    return [
-        event for event in events
-        if "scenario" not in event
-    ]
+    return [event for event in events if event.get("scenario") == "benign"]
 
 
 def test_failed_login_brute_force():
