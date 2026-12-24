@@ -86,7 +86,7 @@ def measure_event_rule(events, rule_name, matcher):
 
 def print_results(results):
     """Print per-rule alert counts and false-positive alert rates."""
-    print("\nBASELINE DETECTION MEASUREMENTS")
+    print("\nPOST-TUNING DETECTION MEASUREMENTS")
     print("=" * 72)
 
     for rule_name, alerts in results.items():

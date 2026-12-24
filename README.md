@@ -3,7 +3,7 @@
 **Client:** Ezitech  
 **Prepared by:** Mubashir Ahmad  
 **Project Type:** Blue Team / Security Operations Center (SOC)  
-**Status:** Task 1 and Task 2 Completed; Task 3 – Alert Triage Pipeline Awaiting Mentor Approval
+**Status:** Task 1, Task 2, and Task 3 Completed; Task 4 – Detection Tuning and False-Positive Measurement awaiting for approval.
 ## 1. Project Overview
 
 This project focuses on designing and demonstrating a small Security Operations Center (SOC) capability for a fictional microfinance lending platform.
@@ -179,7 +179,50 @@ Both analyst decision types were tested and verified in SQLite. Invalid JSON inp
 
 The pipeline uses a lightweight Python evaluator for the supported Sigma rule logic and correlation checks. It is a demonstration implementation, not a full Sigma backend or production SIEM.
 
-## 8. Project Structure
+## 8. Task 4 – Detection Tuning and False-Positive Measurement
+
+### Synthetic Dataset Expansion
+
+The synthetic dataset was expanded to 253 events across authentication, web-access, and API logs. It includes normal activity, genuine attack scenarios, and benign noisy patterns.
+
+### Detection Tuning
+
+Two detection rules were tuned:
+
+- **Failed Login Brute Force:** Increased the threshold from 5 to 6 events to reduce false alerts caused by legitimate failed logins.
+- **Credential Stuffing:** Added a lab allowlist for `198.51.100.88` to exclude synthetic legitimate shared-IP activity.
+
+### Before-and-After Results
+
+| Measurement | Before Tuning | After Tuning |
+|---|---:|---:|
+| Total alerts | 7 | 5 |
+| True-positive alerts | 5 | 5 |
+| False-positive alerts | 2 | 0 |
+| False-positive alert share | 28.57% | 0% |
+
+The false-positive alert share is calculated as false-positive alerts divided by total alerts. These results apply to the synthetic test dataset.
+
+### Tuning Report
+
+Detailed results and explanations are available in [Detection Tuning Report](docs/tuning-report.md).
+
+### Reproduction Instructions
+
+Run these commands from the project root:
+
+```bash
+python scripts/generate_logs.py
+python scripts/measure_detection.py
+python -m pytest -v
+python app/pipeline.py
+```
+
+The measurement script evaluates the generated logs independently of the SQLite database. The pipeline uses duplicate suppression, so previously stored alerts may result in zero new alerts on subsequent runs.
+
+All 8 automated tests passed after tuning.
+
+## 9. Project Structure
 
 ```text
 microfinance-lending-soc/
@@ -196,6 +239,7 @@ microfinance-lending-soc/
 │   ├── microfinance-threat-model.png
 │   ├── scope-and-authorisation.md
 │   └── threat-model.md
+│   ├── tuning-report.md
 ├── logs/
 │   ├── api.jsonl
 │   ├── authentication.jsonl
@@ -209,6 +253,7 @@ microfinance-lending-soc/
 │   └── unusual_admin_access.yml
 ├── scripts/
 │   └── generate_logs.py
+│   └── measure_detection.py
 ├── tests/
 │   ├── test_detection_rules.py
 │   └── test_validation.py
@@ -219,7 +264,7 @@ microfinance-lending-soc/
 
 Generated files such as `alerts.db`, `pipeline_errors.log`, Python cache folders, and temporary testing helpers are excluded from the documented project structure.
 
-## 9. Safety and Limitations
+## 10. Safety and Limitations
 
 All security events and borrower records used in this project are fictional and synthetically generated.
 
