@@ -219,6 +219,22 @@ Before closing an incident:
 - The dashboard supports analyst True Positive and False Positive decisions.
 - Rehearsal timings will be recorded separately in `docs/rehearsal-log.md`.
 
+### TTD and TTR Measurement Boundaries
+
+To ensure consistent measurements across all three tabletop exercises, the following boundaries will be used:
+
+**Time to Detect (TTD)**
+- Start: Timestamp of the injected attack event in the generated log.
+- End: Timestamp when the corresponding alert first appears in the Streamlit SOC dashboard.
+- Calculation: Alert timestamp minus injected event timestamp.
+
+**Time to Respond (TTR)**
+- Start: Timestamp when the corresponding alert first appears in the dashboard.
+- End: Timestamp when the analyst completes and records the containment action during the tabletop exercise.
+- Calculation: Containment timestamp minus alert timestamp.
+
+Containment is simulated and documented in this lab. It does not represent automatic enforcement on a production system.
+
 ---
 
 ## 9. Review and Improvement
