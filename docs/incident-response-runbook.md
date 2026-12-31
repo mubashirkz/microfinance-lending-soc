@@ -42,7 +42,7 @@ This activity may indicate an attempt to gain unauthorized access to borrower ac
 - Review the detection rule in rules/failed_login_brute_force.yml.
 - Investigate repeated failures associated with the same username and source IP.
 
-**Detection logic:** The Python correlation logic identifies at least five failed login attempts for the same username and source IP.
+**Detection logic:** The Python correlation logic identifies at least six failed login attempts for the same username and source IP.
 
 **MITRE ATT&CK:** T1110.001 – Password Guessing.
 
@@ -94,7 +94,7 @@ This could expose sensitive information such as repayment history.
 - Investigate repeated access-denied responses followed by unexpected successful access.
 - Review the detection rule in rules/idor_borrower_record_access.yml.
 
-**Detection indicator:** An API event with `result: unexpected_access`.
+**Detection condition:** The API event must contain `source: mobile_api` and `result: unexpected_access`. Both fields must match for the rule to trigger.
 
 **MITRE ATT&CK:** Provisional mapping – validate the technique against the specific IDOR activity.
 
@@ -147,6 +147,8 @@ This may expose borrower information or affect application data integrity.
 - Look for suspicious SQL-related input patterns.
 - Review the detection rule in rules/api_sql_injection.yml.
 - Investigate unusual HTTP responses associated with suspicious requests.
+
+**Detection condition:** The API event must contain `source: mobile_api`, and its endpoint must contain the URL-encoded pattern `%20OR%20`. Both conditions must match for the current rule to trigger.
 
 **Example indicators:**
 
@@ -225,13 +227,14 @@ To ensure consistent measurements across all three tabletop exercises, the follo
 
 **Time to Detect (TTD)**
 - Start: Timestamp of the injected attack event in the generated log.
-- End: Timestamp when the corresponding alert first appears in the Streamlit SOC dashboard.
-- Calculation: Alert timestamp minus injected event timestamp.
+- End: Time when the analyst first observes the corresponding alert in the Streamlit SOC dashboard.
+- Calculation: Dashboard observation timestamp minus injected event timestamp.
+- Measurement note: If the exact alert appearance time is not captured, record the observation time and report TTD as an upper-bound measurement.
 
 **Time to Respond (TTR)**
-- Start: Timestamp when the corresponding alert first appears in the dashboard.
-- End: Timestamp when the analyst completes and records the containment action during the tabletop exercise.
-- Calculation: Containment timestamp minus alert timestamp.
+- Start: Dashboard observation timestamp recorded when the analyst first confirms the alert is visible.
+- End: Timestamp when the analyst completes the simulated containment action.
+- Calculation: Containment completion timestamp minus dashboard observation timestamp.
 
 Containment is simulated and documented in this lab. It does not represent automatic enforcement on a production system.
 
@@ -239,8 +242,18 @@ Containment is simulated and documented in this lab. It does not represent autom
 
 ## 9. Review and Improvement
 
-This runbook will be reviewed after the three tabletop exercises.
+The runbook was reviewed and updated after completing three tabletop exercises using synthetic data.
 
-Any weaknesses discovered during rehearsal will be documented, and the relevant procedures will be updated.
+The following improvements were identified:
+
+1. **Brute-force detection:** Confirmed the detection threshold is six failed login attempts for the same username and source IP.
+2. **IDOR detection:** Documented the exact API detection conditions (`source: mobile_api` and `result: unexpected_access`).
+3. **SQL injection detection:** Documented the exact endpoint pattern (`%20OR%20`) and the required API source.
+4. **Measurement accuracy:** Clarified that manually recorded dashboard observation times produce upper-bound TTD measurements.
+5. **Containment procedures:** Reinforced that containment actions must be documented and verified during the tabletop exercise, while actual enforcement remains outside the lab's scope.
+
+All three scenarios generated new alerts and were classified as True Positive. Analyst decisions were verified in the SQLite database.
+
+Rehearsal timings, evidence, observations, and improvement opportunities are recorded in `docs/rehearsal-log.md`.
 
 **Related document:** `docs/rehearsal-log.md`

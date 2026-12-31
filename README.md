@@ -3,7 +3,7 @@
 **Client:** Ezitech  
 **Prepared by:** Mubashir Ahmad  
 **Project Type:** Blue Team / Security Operations Center (SOC)  
-**Status:** Task 1, Task 2, and Task 3 Accepted; Task 4 – Detection Tuning and False-Positive Measurement Completed, Pending Mentor Review.
+**Status:** Task 1, Task 2, and Task 3, Task 4 Accepted; Task 5 – Incident Response Runbook and Tabletop Rehearsals Completed, Pending Mentor Review.
 ## 1. Project Overview
 
 This project focuses on designing and demonstrating a small Security Operations Center (SOC) capability for a fictional microfinance lending platform.
@@ -227,7 +227,36 @@ The measurement script evaluates the generated logs independently of the SQLite 
 
 All 8 automated tests passed after tuning.
 
-## 9. Project Structure
+## 9. Task 5 – Incident Response Runbook and Tabletop Rehearsals
+
+An incident response runbook was developed for three security scenarios affecting the fictional lending platform:
+
+- **Brute-force login attack**
+- **Insecure Direct Object Reference (IDOR)**
+- **SQL injection against the lending API**
+
+The runbook documents detection, triage, containment, evidence collection, escalation, and incident closure procedures.
+
+### Tabletop Rehearsals
+
+All three scenarios were rehearsed in the local lab using synthetic security events and the Streamlit SOC dashboard. Each scenario generated a new alert, which was reviewed and classified as a True Positive.
+
+TTD and TTR were recorded using the documented measurement boundaries. TTD is an upper-bound measurement based on manual dashboard observation. Containment actions were simulated and documented; no production systems or real borrower accounts were affected.
+
+### Rehearsal Results
+
+| Scenario | TTD | TTR |
+|---|---:|---:|
+| Brute-force login | 7m 7.955s | 1m 49.532s |
+| IDOR | 2m 43.235s | 1m 0.573s |
+| SQL injection | 2m 22.539s | 1m 7.222s |
+
+### Task 5 Documentation
+
+- [Incident Response Runbook](docs/incident-response-runbook.md)
+- [Tabletop Rehearsal Log](docs/rehearsal-log.md)
+
+## 10. Project Structure
 
 ```text
 microfinance-lending-soc/
@@ -245,6 +274,8 @@ microfinance-lending-soc/
 │   ├── scope-and-authorisation.md
 │   └── threat-model.md
 │   ├── tuning-report.md
+│   ├── incident-response-runbook.md
+│   ├── rehearsal-log.md
 ├── logs/
 │   ├── api.jsonl
 │   ├── authentication.jsonl
@@ -269,7 +300,7 @@ microfinance-lending-soc/
 
 Generated files such as `alerts.db`, `pipeline_errors.log`, Python cache folders, and temporary testing helpers are excluded from the documented project structure.
 
-## 10. Safety and Limitations
+## 11. Safety and Limitations
 
 All security events and borrower records used in this project are fictional and synthetically generated.
 
